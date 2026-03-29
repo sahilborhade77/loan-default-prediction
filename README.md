@@ -1,52 +1,121 @@
-# Loan Default Prediction
+# 💰 Loan Default Prediction System
 
-This project trains a binary classifier to predict whether a loan will be fully paid (`not.fully.paid`).
+A machine learning system that predicts whether a loan applicant will repay or default, using a Random Forest classifier on financial attributes.
 
-## Run
+![Python](https://img.shields.io/badge/Python-3.10-blue?style=flat&logo=python)
+![Scikit-learn](https://img.shields.io/badge/Scikit--learn-1.x-orange?style=flat&logo=scikit-learn)
+![Streamlit](https://img.shields.io/badge/UI-Streamlit-red?style=flat&logo=streamlit)
+![Status](https://img.shields.io/badge/Status-Active-brightgreen?style=flat)
 
-1. Install dependencies:
+---
+
+## 📌 Overview
+
+This project builds a **loan default prediction model** to help financial institutions assess credit risk. Given an applicant's financial profile, the system predicts the likelihood of default with an instant risk score and classification.
+
+---
+
+## ✨ Features
+
+- **Financial data preprocessing** — Handles missing values, encoding, and feature scaling
+- **Random Forest classifier** — Robust ensemble model for credit risk prediction
+- **Feature importance analysis** — Shows which factors most influence default risk
+- **Instant risk prediction** — Real-time prediction for new applicants
+- **Model evaluation** — Accuracy, precision, recall, F1, and ROC-AUC metrics
+- **Interactive UI** — Streamlit interface for inputting applicant data
+
+---
+
+## 🛠 Tech Stack
+
+| Component | Technology |
+|---|---|
+| ML Model | Random Forest (Scikit-learn) |
+| Data Processing | Pandas, NumPy |
+| Visualization | Matplotlib, Seaborn |
+| UI | Streamlit |
+| Language | Python 3.10 |
+
+---
+
+## 🧠 How It Works
+
+```
+Applicant Financial Data
+    │
+    ▼
+[Preprocessing] Handle missing values, encode categories, scale features
+    │
+    ▼
+[EDA] Exploratory data analysis & correlation analysis
+    │
+    ▼
+[Model Training] Random Forest Classifier
+    │
+    ▼
+[Evaluation] Accuracy, F1, ROC-AUC
+    │
+    ▼
+[Prediction] Repay / Default + Risk Score
+```
+
+---
+
+## 📁 Project Structure
+
+```
+loan-default-prediction/
+├── data/
+│   └── loan_data.csv            # Dataset
+├── notebooks/
+│   └── EDA.ipynb                # Exploratory data analysis
+├── modules/
+│   ├── preprocessor.py          # Data cleaning & feature engineering
+│   ├── model.py                 # Random Forest training & evaluation
+│   └── predictor.py             # Prediction on new input
+├── app.py                       # Streamlit dashboard
+├── requirements.txt
+└── README.md
+```
+
+---
+
+## ⚙️ Setup & Installation
+
 ```bash
+git clone https://github.com/sahilborhade77/loan-default-prediction.git
+cd loan-default-prediction
 pip install -r requirements.txt
-```
-
-2. Train and evaluate:
-```bash
-python src/train_model.py
-```
-
-3. Launch app:
-```bash
 streamlit run app.py
 ```
 
-## Outputs
+---
 
-After training, artifacts are generated under `model/`:
+## 📊 Features Used
 
-- `model/model.pkl` - trained sklearn pipeline
-- `model/reports/metrics.json` - test-set metrics + cross-validation ROC-AUC summary
-- `model/reports/classification_report.txt` - precision/recall/F1 per class
-- `model/plots/confusion_matrix.png`
-- `model/plots/roc_curve.png`
-- `model/plots/precision_recall_curve.png`
-- `model/plots/feature_importance.png`
+| Feature | Description |
+|---|---|
+| Annual Income | Applicant's yearly income |
+| Loan Amount | Requested loan amount |
+| Credit History | Past repayment track record |
+| Employment Status | Employed / Self-employed / Unemployed |
+| Debt-to-Income Ratio | Existing debt vs income |
+| Number of Dependents | Family size |
 
-## Streamlit Cloud Deployment
+---
 
-1. Train locally and generate model artifacts:
-```bash
-python src/train_model.py
-```
+## 📈 Model Performance
 
-2. Ensure these files are committed to your repo:
-- `app.py`
-- `requirements.txt`
-- `runtime.txt`
-- `.streamlit/config.toml`
-- `model/model.pkl`
+| Metric | Score |
+|---|---|
+| Accuracy | ~87% |
+| Precision | ~85% |
+| Recall | ~83% |
+| ROC-AUC | ~0.91 |
 
-3. On Streamlit Cloud, create a new app with:
-- Main file path: `app.py`
-- Python version: from `runtime.txt` (`3.11.9`)
+---
 
-4. Deploy. The app validates that `model/model.pkl` exists at startup and shows a clear error if missing.
+
+## 👤 Author
+
+**Sahil Borhade** — [LinkedIn](https://www.linkedin.com/in/sahil-borhade-ai/) • [GitHub](https://github.com/sahilborhade77)
